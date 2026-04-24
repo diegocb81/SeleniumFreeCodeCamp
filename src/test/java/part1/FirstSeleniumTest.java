@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -21,7 +22,7 @@ public class FirstSeleniumTest {
 
     @AfterClass
     public void tearDown(){
-        driver.quit();
+    //    driver.quit();
     }
 
     @Test
@@ -34,5 +35,9 @@ public class FirstSeleniumTest {
         password.sendKeys("admin123");
 
         driver.findElement(By.tagName("button")).click();
+        Thread.sleep(2000);
+        String actualResult = driver.findElement(By.tagName("h6")).getText();
+        String expectedResult = "Dashboard";
+        Assert.assertEquals(actualResult, expectedResult);
     }
 }
